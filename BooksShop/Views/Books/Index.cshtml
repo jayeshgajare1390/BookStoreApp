@@ -1,32 +1,45 @@
 ﻿@model IEnumerable<BooksShop.Models.Book>
-</h2>Books List</h2>
-<table>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-controller="Books" asp-action="Create" class="btn btn-primary btn-sm">Create </a>
+</p>
+<table class="table">
     <thead>
         <tr>
-            <th>Title</th>
-            <th>Author</th>
-            <th>Genre</th>
-            <th>Status</th>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Author)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Genre)
+            </th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
         @foreach (var book in Model)
         {
-            <tr>
-                <td>@book.Title</td>
-                <td>@book.Author</td>
-                <td>@book.Genre</td>
-                <td>
-                    @if (book.Status == "Available")
-                    {
-                        <span>Available</span>
-                    }
-                    else
-                    {
-                        <span>Checked Out</span>
-                    }
-                </td>
-            </tr>
-        }
+        <tr>
+            <td> @Html.DisplayFor(modelItem => book.Id) </td>
+            <td> @Html.DisplayFor(modelItem => book.Title) </td>
+            <td> @Html.DisplayFor(modelItem => book.Author) </td>
+            <td> @Html.DisplayFor(modelItem => book.Genre) </td>
+            <td>
+                <a asp-controller="Books" asp-action="Delete" asp-route-id="@book.Id" class="btn btn-danger btn-sm">Delete </a>
+                <a asp-controller="Books" asp-action="Edit" asp-route-id="@book.Id" class="btn btn-warning btn-sm">Edit </a>
+            </td>
+        </tr>
+}
     </tbody>
 </table>
